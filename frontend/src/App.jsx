@@ -1,57 +1,30 @@
 
-import { useState, useEffect } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+
+import Layout from './components/Layout';
+import Home from './pages/Home';
+import Explore from './pages/Explore';
+import Favorites from './pages/Favorites';
+import Orders from './pages/Orders';
+import Profile from './pages/Profile';
+import NotFound from './pages/NotFound';
+
+import './App.css';
 
 function App() {
-
-  const [users, setUsers] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-
-    async function fetchUsers() {
-      try {
-        const response = await fetch(
-          'http://127.0.0.1:3001/api/users'
-        );
-
-        if (!response.ok) {
-          throw new Error('Failed to fetch users');
-        }
-
-        const result = await response.json();
-
-        setUsers(result.data);
-
-      } catch (error) {
-        setError(error.message);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchUsers();
-
-  }, []);
-
-  if (loading) return <h2>Loading users...</h2>;
-
-  if (error) return <h2>Error: {error}</h2>;
-
   return (
-    <div>
-      <h1>FoodRescue Users</h1>
-
-      {users.map(user => (
-        <div key={user.id}>
-          <h3>{user.name}</h3>
-          <p>ID: {user.id}</p>
-          <p>Location: {user.location}</p>
-          <p>Roles: {user.roles.join(', ')}</p>
-        </div>
-      ))}
-
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="explore" element={<Explore />} />
+          <Route path="favorites" element={<Favorites />} />
+          <Route path="orders" element={<Orders />} />
+          <Route path="profile" element={<Profile />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 
