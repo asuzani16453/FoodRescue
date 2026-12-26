@@ -223,3 +223,25 @@
     grid-template-columns: 1fr;
   }
 }
+
+.user-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.user-selector label {
+  font-size: 12px;
+  color: white;
+}
+
+.user-selector select {
+  padding: 9px 12px;
+  border: 1px solid #dce5d9;
+  border-radius: 8px;
+  background-color: white;
+  color: #174c36;
+  font-size: 14px;
+  max-width: 220px;
+  cursor: pointer;
+}

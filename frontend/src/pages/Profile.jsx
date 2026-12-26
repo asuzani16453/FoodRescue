@@ -1,51 +1,37 @@
 
-import { useState, useEffect } from 'react';
+import { useUser } from '../context/UserContext';
 
 function Profile() {
-  const [users, setUsers] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const { activeUser, loading, error } = useUser();
 
-  useEffect(() => {
-    async function fetchUsers() {
-      try {
-        const response = await fetch(
-          'http://127.0.0.1:3001/api/users'
-        );
+  if (loading) {
+    return <section className="page">Loading users...</section>;
+  }
 
-        if (!response.ok) {
-          throw new Error('Failed to fetch users');
-        }
+  if (error) {
+    return <section className="page">Error: {error}</section>;
+  }
 
-        const result = await response.json();
-        setUsers(result.data);
-      } catch (error) {
-        setError(error.message);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchUsers();
-  }, []);
-
-  if (loading) return <p>Loading users...</p>;
-
-  if (error) return <p>Error: {error}</p>;
+  if (!activeUser) {
+    return (
+      <section className="page">
+        <h1>My Profile</h1>
+        <p>Please select a user from the navigation bar.</p>
+      </section>
+    );
+  }
 
   return (
     <section className="page">
-      <h1>FoodRescue Users</h1>
+      <h1>My Profile</h1>
 
       <div className="user-grid">
-        {users.map(user => (
-          <article className="user-card" key={user.id}>
-            <h3>{user.name}</h3>
-            <p>ID: {user.id}</p>
-            <p>Location: {user.location}</p>
-            <p>Roles: {user.roles.join(', ')}</p>
-          </article>
-        ))}
+        <article className="user-card">
+          <h3>{activeUser.name}</h3>
+          <p>ID: {activeUser.id}</p>
+          <p>Location: {activeUser.location}</p>
+          <p>Roles: {activeUser.roles.join(', ')}</p>
+        </article>
       </div>
     </section>
   );

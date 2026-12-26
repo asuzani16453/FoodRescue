@@ -1,5 +1,6 @@
 
 import { NavLink } from 'react-router-dom';
+import { useUser } from '../context/UserContext';
 
 const navLinks = [
   { path: '/', label: 'Home' },
@@ -10,6 +11,14 @@ const navLinks = [
 ];
 
 function Navbar() {
+  const {
+    users,
+    activeUserId,
+    setActiveUserId,
+    loading,
+    error
+  } = useUser();
+
   return (
     <header className="navbar">
       <NavLink to="/" className="brand">
@@ -30,6 +39,31 @@ function Navbar() {
           </NavLink>
         ))}
       </nav>
+
+      <div className="user-selector">
+        <label htmlFor="active-user">Active user</label>
+
+        <select
+          id="active-user"
+          value={activeUserId}
+          onChange={event => setActiveUserId(event.target.value)}
+          disabled={loading || !!error}
+        >
+          <option value="">
+            {loading
+              ? 'Loading users...'
+              : error
+                ? 'Users unavailable'
+                : 'Select a user'}
+          </option>
+
+          {users.map(user => (
+            <option key={user.id} value={user.id}>
+              {user.name}
+            </option>
+          ))}
+        </select>
+      </div>
     </header>
   );
 }
