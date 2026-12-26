@@ -2,10 +2,15 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 
 const UserContext = createContext(null);
+const STORAGE_KEY = 'foodrescue-active-user';
 
 export function UserProvider({ children }) {
   const [users, setUsers] = useState([]);
-  const [activeUserId, setActiveUserId] = useState('');
+
+  const [activeUserId, setActiveUserId] = useState(() => {
+    return localStorage.getItem(STORAGE_KEY) || '';
+  });
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -33,6 +38,14 @@ export function UserProvider({ children }) {
         }
 
         setUsers(allUsers);
+
+        setActiveUserId(currentId => {
+          const userExists = allUsers.some(
+            user => user.id === currentId
+          );
+
+          return userExists ? currentId : '';
+        });
       } catch (error) {
         setError(error.message);
       } finally {
@@ -42,6 +55,16 @@ export function UserProvider({ children }) {
 
     fetchUsers();
   }, []);
+
+  useEffect(() => {
+    if (loading || error) return;
+
+    if (activeUserId) {
+      localStorage.setItem(STORAGE_KEY, activeUserId);
+    } else {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+  }, [activeUserId, loading, error]);
 
   const activeUser = users.find(
     user => user.id === activeUserId
