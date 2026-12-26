@@ -69,17 +69,33 @@ export function UserProvider({ children }) {
   const activeUser = users.find(
     user => user.id === activeUserId
   ) || null;
-
+function updateUser(updatedUser) {
+  setUsers(previousUsers =>
+    previousUsers.map(user =>
+      user.id === updatedUser.id
+        ? {
+            ...user,
+            name: updatedUser.name,
+            location: updatedUser.location,
+            avatarUrl: updatedUser.avatarUrl,
+            bio: updatedUser.bio,
+            attributes: updatedUser.attributes
+          }
+        : user
+    )
+  );
+}
   return (
     <UserContext.Provider
-      value={{
-        users,
-        activeUser,
-        activeUserId,
-        setActiveUserId,
-        loading,
-        error
-      }}
+     value={{
+  users,
+  activeUser,
+  activeUserId,
+  setActiveUserId,
+  updateUser,
+  loading,
+  error
+}}
     >
       {children}
     </UserContext.Provider>

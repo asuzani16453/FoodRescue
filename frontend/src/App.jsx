@@ -9,7 +9,8 @@ import Favorites from './pages/Favorites';
 import Orders from './pages/Orders';
 import Profile from './pages/Profile';
 import NotFound from './pages/NotFound';
-
+import PublicProfile from './pages/PublicProfile';
+import Users from './pages/Users';
 import './App.css';
 
 function App() {
@@ -23,6 +24,8 @@ function App() {
             <Route path="favorites" element={<Favorites />} />
             <Route path="orders" element={<Orders />} />
             <Route path="profile" element={<Profile />} />
+            <Route path="users" element={<Users />} />
+            <Route path="users/:id" element={<PublicProfile />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>

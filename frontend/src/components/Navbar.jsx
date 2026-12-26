@@ -7,6 +7,7 @@ const navLinks = [
   { path: '/explore', label: 'Explore' },
   { path: '/favorites', label: 'Favorites' },
   { path: '/orders', label: 'My Orders' },
+  { path: '/users', label: 'Browse Users' },
   { path: '/profile', label: 'Profile' },
 ];
 
