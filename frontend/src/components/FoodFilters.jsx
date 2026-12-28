@@ -15,6 +15,8 @@ function FoodFilters({
     setDietaryTag,
     minDiscount,
     setMinDiscount,
+    sortOption,
+    setSortOption,
     onReset
 }) {
     return (
@@ -103,6 +105,23 @@ function FoodFilters({
                     <option value="30">30% or more</option>
                     <option value="50">50% or more</option>
                     <option value="70">70% or more</option>
+                </select>
+            </div>
+
+            <div className="filter-group">
+                <label htmlFor="food-sort">Sort by</label>
+
+                <select
+                    id="food-sort"
+                    value={sortOption}
+                    onChange={event => setSortOption(event.target.value)}
+                >
+                    <option value="">Default order</option>
+                    <option value="price:asc">Price: Low to high</option>
+                    <option value="price:desc">Price: High to low</option>
+                    <option value="title:asc">Name: A–Z</option>
+                    <option value="title:desc">Name: Z–A</option>
+                    <option value="createdAt:desc">Newest first</option>
                 </select>
             </div>
 

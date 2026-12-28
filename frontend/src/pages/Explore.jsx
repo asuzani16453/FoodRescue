@@ -2,22 +2,28 @@
 import { useEffect, useState } from 'react';
 import FoodCard from '../components/FoodCard';
 import FoodFilters from '../components/FoodFilters';
+import Pagination from '../components/Pagination';
 import { apiRequest } from '../utils/api';
 
 function Explore() {
   const [foods, setFoods] = useState([]);
+  const [categories, setCategories] = useState([]);
+  const [search, setSearch] = useState('');
+  const [categoryId, setCategoryId] = useState('');
   const [minPrice, setMinPrice] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
   const [availableOnly, setAvailableOnly] = useState(false);
   const [dietaryTag, setDietaryTag] = useState('');
   const [minDiscount, setMinDiscount] = useState('');
-  const [categories, setCategories] = useState([]);
-  const [search, setSearch] = useState('');
-  const [categoryId, setCategoryId] = useState('');
+  const [sortOption, setSortOption] = useState('');
+  const [page, setPage] = useState(1);
+  const [pagination, setPagination] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [categoryError, setCategoryError] = useState('');
   const [totalItems, setTotalItems] = useState(0);
+
+  const pageSize = 20;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -50,6 +56,7 @@ function Explore() {
 
     setLoading(true);
     setError('');
+
     if (
       (minPrice !== '' && Number(minPrice) < 0) ||
       (maxPrice !== '' && Number(maxPrice) < 0) ||
@@ -65,8 +72,8 @@ function Explore() {
     async function loadFoods() {
       try {
         const params = new URLSearchParams({
-          page: '1',
-          limit: '20'
+          page: String(page),
+          limit: String(pageSize)
         });
 
         if (search.trim()) {
@@ -76,6 +83,7 @@ function Explore() {
         if (categoryId) {
           params.set('categoryId', categoryId);
         }
+
         if (minPrice !== '') {
           params.set('minPrice', Math.round(Number(minPrice) * 100));
         }
@@ -96,6 +104,13 @@ function Explore() {
           params.set('minDiscount', minDiscount);
         }
 
+        if (sortOption) {
+          const [sort, order] = sortOption.split(':');
+
+          params.set('sort', sort);
+          params.set('order', order);
+        }
+
         const result = await apiRequest(
           `/listings?${params.toString()}`,
           null,
@@ -105,6 +120,7 @@ function Explore() {
         if (!controller.signal.aborted) {
           setFoods(result.data);
           setTotalItems(result.pagination.totalItems);
+          setPagination(result.pagination);
         }
       } catch (err) {
         if (!controller.signal.aborted) {
@@ -130,8 +146,16 @@ function Explore() {
     maxPrice,
     availableOnly,
     dietaryTag,
-    minDiscount
+    minDiscount,
+    sortOption,
+    page,
+    pageSize
   ]);
+
+  function changeFilter(setter, value) {
+    setter(value);
+    setPage(1);
+  }
 
   function resetFilters() {
     setSearch('');
@@ -141,7 +165,27 @@ function Explore() {
     setAvailableOnly(false);
     setDietaryTag('');
     setMinDiscount('');
+    setSortOption('');
+    setPage(1);
   }
+
+  function changePage(newPage) {
+    setPage(newPage);
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  }
+
+  const firstItem = foods.length > 0
+    ? (page - 1) * pageSize + 1
+    : 0;
+
+  const lastItem = foods.length > 0
+    ? (page - 1) * pageSize + foods.length
+    : 0;
+
   return (
     <section className="page">
       <h1>Explore food packages</h1>
@@ -149,20 +193,22 @@ function Explore() {
 
       <FoodFilters
         search={search}
-        setSearch={setSearch}
+        setSearch={value => changeFilter(setSearch, value)}
         categoryId={categoryId}
-        setCategoryId={setCategoryId}
+        setCategoryId={value => changeFilter(setCategoryId, value)}
         categories={categories}
         minPrice={minPrice}
-        setMinPrice={setMinPrice}
+        setMinPrice={value => changeFilter(setMinPrice, value)}
         maxPrice={maxPrice}
-        setMaxPrice={setMaxPrice}
+        setMaxPrice={value => changeFilter(setMaxPrice, value)}
         availableOnly={availableOnly}
-        setAvailableOnly={setAvailableOnly}
+        setAvailableOnly={value => changeFilter(setAvailableOnly, value)}
         dietaryTag={dietaryTag}
-        setDietaryTag={setDietaryTag}
+        setDietaryTag={value => changeFilter(setDietaryTag, value)}
         minDiscount={minDiscount}
-        setMinDiscount={setMinDiscount}
+        setMinDiscount={value => changeFilter(setMinDiscount, value)}
+        sortOption={sortOption}
+        setSortOption={value => changeFilter(setSortOption, value)}
         onReset={resetFilters}
       />
 
@@ -175,7 +221,7 @@ function Explore() {
       {!loading && !error && (
         <>
           <p className="results-count" aria-live="polite">
-            Showing {foods.length} of {totalItems} food packages
+            Showing {firstItem}–{lastItem} of {totalItems} food packages
           </p>
 
           {foods.length === 0 && (
@@ -198,6 +244,13 @@ function Explore() {
               <FoodCard key={food.id} food={food} />
             ))}
           </div>
+
+          {pagination && foods.length > 0 && (
+            <Pagination
+              pagination={pagination}
+              onPageChange={changePage}
+            />
+          )}
         </>
       )}
     </section>
