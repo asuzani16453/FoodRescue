@@ -6,6 +6,11 @@ import { apiRequest } from '../utils/api';
 
 function Explore() {
   const [foods, setFoods] = useState([]);
+  const [minPrice, setMinPrice] = useState('');
+  const [maxPrice, setMaxPrice] = useState('');
+  const [availableOnly, setAvailableOnly] = useState(false);
+  const [dietaryTag, setDietaryTag] = useState('');
+  const [minDiscount, setMinDiscount] = useState('');
   const [categories, setCategories] = useState([]);
   const [search, setSearch] = useState('');
   const [categoryId, setCategoryId] = useState('');
@@ -45,6 +50,17 @@ function Explore() {
 
     setLoading(true);
     setError('');
+    if (
+      (minPrice !== '' && Number(minPrice) < 0) ||
+      (maxPrice !== '' && Number(maxPrice) < 0) ||
+      (minPrice !== '' &&
+        maxPrice !== '' &&
+        Number(minPrice) > Number(maxPrice))
+    ) {
+      setError('Please enter a valid price range.');
+      setLoading(false);
+      return () => controller.abort();
+    }
 
     async function loadFoods() {
       try {
@@ -59,6 +75,25 @@ function Explore() {
 
         if (categoryId) {
           params.set('categoryId', categoryId);
+        }
+        if (minPrice !== '') {
+          params.set('minPrice', Math.round(Number(minPrice) * 100));
+        }
+
+        if (maxPrice !== '') {
+          params.set('maxPrice', Math.round(Number(maxPrice) * 100));
+        }
+
+        if (availableOnly) {
+          params.set('available', 'true');
+        }
+
+        if (dietaryTag) {
+          params.set('dietaryTag', dietaryTag);
+        }
+
+        if (minDiscount !== '') {
+          params.set('minDiscount', minDiscount);
         }
 
         const result = await apiRequest(
@@ -88,13 +123,25 @@ function Explore() {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [search, categoryId]);
+  }, [
+    search,
+    categoryId,
+    minPrice,
+    maxPrice,
+    availableOnly,
+    dietaryTag,
+    minDiscount
+  ]);
 
   function resetFilters() {
     setSearch('');
     setCategoryId('');
+    setMinPrice('');
+    setMaxPrice('');
+    setAvailableOnly(false);
+    setDietaryTag('');
+    setMinDiscount('');
   }
-
   return (
     <section className="page">
       <h1>Explore food packages</h1>
@@ -106,6 +153,16 @@ function Explore() {
         categoryId={categoryId}
         setCategoryId={setCategoryId}
         categories={categories}
+        minPrice={minPrice}
+        setMinPrice={setMinPrice}
+        maxPrice={maxPrice}
+        setMaxPrice={setMaxPrice}
+        availableOnly={availableOnly}
+        setAvailableOnly={setAvailableOnly}
+        dietaryTag={dietaryTag}
+        setDietaryTag={setDietaryTag}
+        minDiscount={minDiscount}
+        setMinDiscount={setMinDiscount}
         onReset={resetFilters}
       />
 
