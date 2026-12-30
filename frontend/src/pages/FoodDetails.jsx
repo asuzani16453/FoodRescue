@@ -1,56 +1,28 @@
 
-import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { apiRequest } from '../utils/api';
+import { useUser } from '../context/UserContext';
+import { useFoodDetails } from '../hooks/useFoodDetails';
+
+function formatDate(value) {
+    return new Date(value).toLocaleString('en-GB', {
+        timeZone: 'Asia/Baku',
+        dateStyle: 'medium',
+        timeStyle: 'short'
+    });
+}
 
 function FoodDetails() {
     const { id } = useParams();
+    const { activeUser, activeUserId, users } = useUser();
 
-    const [food, setFood] = useState(null);
-    const [provider, setProvider] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState('');
-
-    useEffect(() => {
-        const controller = new AbortController();
-
-        async function loadFood() {
-            setLoading(true);
-            setError('');
-            setFood(null);
-            setProvider(null);
-
-            try {
-                const result = await apiRequest(
-                    `/listings/${id}`,
-                    null,
-                    { signal: controller.signal }
-                );
-
-                setFood(result.data);
-
-                const providerResult = await apiRequest(
-                    `/users/${result.data.providerId}`,
-                    null,
-                    { signal: controller.signal }
-                );
-
-                setProvider(providerResult.data);
-            } catch (err) {
-                if (!controller.signal.aborted) {
-                    setError(err.message);
-                }
-            } finally {
-                if (!controller.signal.aborted) {
-                    setLoading(false);
-                }
-            }
-        }
-
-        loadFood();
-
-        return () => controller.abort();
-    }, [id]);
+    const {
+        food,
+        provider,
+        windows,
+        reviews,
+        loading,
+        error
+    } = useFoodDetails(id, activeUserId);
 
     if (loading) {
         return <p>Loading food details...</p>;
@@ -58,7 +30,7 @@ function FoodDetails() {
 
     if (error || !food) {
         return (
-            <section>
+            <section className="food-details-page">
                 <h1>Food package unavailable</h1>
                 <p>{error || 'Food package not found.'}</p>
                 <Link to="/explore">Back to Explore</Link>
@@ -75,6 +47,43 @@ function FoodDetails() {
     const discount = savings > 0
         ? Math.round((savings / originalPrice) * 100)
         : 0;
+
+    const averageRating = reviews.length > 0
+        ? reviews.reduce(
+            (sum, review) => sum + review.rating,
+            0
+        ) / reviews.length
+        : null;
+
+    const availableWindows = windows.filter(
+        window => window.requestable
+            && !window.expired
+            && window.availableQuantity > 0
+    );
+
+    let reservationMessage = '';
+
+    if (food.status === 'archived') {
+        reservationMessage = 'This package has been archived.';
+    } else if (food.expired) {
+        reservationMessage = 'The pickup window has expired.';
+    } else if (food.status !== 'active') {
+        reservationMessage = 'This package is not active.';
+    } else if (!activeUser) {
+        reservationMessage = 'Please select a user first.';
+    } else if (activeUserId === food.providerId) {
+        reservationMessage = 'You cannot reserve your own package.';
+    } else if (!activeUser.roles?.includes('consumer')) {
+        reservationMessage = 'A consumer account is required.';
+    } else if (
+        !food.requestable ||
+        food.availableQuantity <= 0 ||
+        availableWindows.length === 0
+    ) {
+        reservationMessage = 'No packages are currently available.';
+    }
+
+    const canReserve = reservationMessage === '';
 
     return (
         <section className="food-details-page">
@@ -97,15 +106,16 @@ function FoodDetails() {
                 <div className="food-details-info">
                     <span className={`food-status ${food.requestable ? 'available' : 'unavailable'
                         }`}>
-                        {food.expired
-                            ? 'Expired'
-                            : food.requestable
-                                ? 'Available'
-                                : 'Unavailable'}
+                        {food.status === 'archived'
+                            ? 'Archived'
+                            : food.expired
+                                ? 'Expired'
+                                : food.requestable
+                                    ? 'Available'
+                                    : 'Unavailable'}
                     </span>
 
                     <h2>About this package</h2>
-
                     <p>{food.description}</p>
 
                     <div className="food-prices">
@@ -140,7 +150,8 @@ function FoodDetails() {
 
                     <p>
                         <strong>Pickup location:</strong>{' '}
-                        {food.attributes?.pickupLocation || 'Not specified'}
+                        {food.attributes?.pickupLocation
+                            || 'Not specified'}
                     </p>
 
                     <p>
@@ -156,7 +167,8 @@ function FoodDetails() {
                     </p>
 
                     <small>
-                        Please confirm allergen information with the provider.
+                        Please confirm allergen information
+                        with the provider.
                     </small>
                 </div>
             </div>
@@ -166,7 +178,8 @@ function FoodDetails() {
                     <h2>About the provider</h2>
 
                     <h3>
-                        {provider.attributes?.businessName || provider.name}
+                        {provider.attributes?.businessName
+                            || provider.name}
                     </h3>
 
                     <p>
@@ -185,6 +198,119 @@ function FoodDetails() {
                     </Link>
                 </div>
             )}
+
+            <section className="food-section">
+                <h2>Pickup windows</h2>
+                <p>All times are displayed in Baku time.</p>
+
+                {windows.length === 0 ? (
+                    <p>No pickup windows available.</p>
+                ) : (
+                    <div className="pickup-window-list">
+                        {windows.map(window => (
+                            <article
+                                key={window.id}
+                                className="pickup-window-card"
+                            >
+                                <p>
+                                    <strong>From:</strong>{' '}
+                                    {formatDate(window.startAt)}
+                                </p>
+
+                                <p>
+                                    <strong>Until:</strong>{' '}
+                                    {formatDate(window.endAt)}
+                                </p>
+
+                                <p>
+                                    Available packages: {window.availableQuantity}
+                                </p>
+
+                                <span className={`food-status ${window.requestable
+                                        ? 'available'
+                                        : 'unavailable'
+                                    }`}>
+                                    {window.expired
+                                        ? 'Expired'
+                                        : window.requestable
+                                            ? 'Available'
+                                            : 'Unavailable'}
+                                </span>
+                            </article>
+                        ))}
+                    </div>
+                )}
+            </section>
+
+            <section className="food-section">
+                <h2>Reservation</h2>
+
+                {canReserve ? (
+                    <div className="reservation-available">
+                        <strong>Available for reservation</strong>
+                        <p>
+                            This package has available pickup windows.
+                        </p>
+                    </div>
+                ) : (
+                    <div className="reservation-unavailable">
+                        {reservationMessage}
+                    </div>
+                )}
+            </section>
+
+            <section className="food-section">
+                <h2>Customer reviews</h2>
+
+                {reviews.length === 0 ? (
+                    <p>No reviews yet.</p>
+                ) : (
+                    <>
+                        <div className="rating-summary">
+                            <strong>
+                                ★ {averageRating.toFixed(1)} / 5
+                            </strong>
+
+                            <span>
+                                {reviews.length}{' '}
+                                {reviews.length === 1 ? 'review' : 'reviews'}
+                            </span>
+                        </div>
+
+                        {reviews.map(review => {
+                            const author = users.find(
+                                user => user.id === review.authorId
+                            );
+
+                            return (
+                                <article
+                                    key={review.id}
+                                    className="food-review-card"
+                                >
+                                    <div className="review-header">
+                                        <strong>
+                                            {author?.name || 'Customer'}
+                                        </strong>
+
+                                        <span className="review-stars">
+                                            {'★'.repeat(review.rating)}
+                                            {'☆'.repeat(5 - review.rating)}
+                                        </span>
+                                    </div>
+
+                                    <small>
+                                        {formatDate(review.createdAt)}
+                                    </small>
+
+                                    <p>
+                                        {review.comment || 'No comment provided.'}
+                                    </p>
+                                </article>
+                            );
+                        })}
+                    </>
+                )}
+            </section>
         </section>
     );
 }

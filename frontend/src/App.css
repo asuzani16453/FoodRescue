@@ -696,6 +696,7 @@
     grid-template-columns: 1fr;
   }
 }
+
 .food-details-page {
   max-width: 1200px;
   margin: 0 auto;
@@ -705,4 +706,88 @@
 .food-details-page h1 {
   font-size: 32px;
   margin-bottom: 24px;
+}
+
+.food-section {
+  margin-top: 24px;
+  padding: 24px;
+  background: white;
+  border: 1px solid #dce5dc;
+  border-radius: 14px;
+}
+
+.food-section h2 {
+  margin-bottom: 16px;
+}
+
+.pickup-window-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.pickup-window-card {
+  background: #f7faf7;
+  border: 1px solid #dce5dc;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.pickup-window-card p {
+  margin-bottom: 10px;
+}
+
+.reservation-available {
+  background: #eaf5ed;
+  color: #194c38;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.reservation-unavailable {
+  background: #fff2e6;
+  color: #874b18;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.rating-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.rating-summary strong {
+  font-size: 24px;
+  color: #194c38;
+}
+
+.food-review-card {
+  border-top: 1px solid #dce5dc;
+  padding: 18px 0;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.review-stars {
+  color: #b7791f;
+  font-size: 20px;
+}
+
+.food-review-card small {
+  color: #666;
+}
+
+.food-review-card p {
+  margin-top: 12px;
+  line-height: 1.6;
 }
