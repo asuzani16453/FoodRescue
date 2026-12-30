@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { UserProvider } from './context/UserContext';
 
@@ -7,6 +6,7 @@ import Home from './pages/Home';
 import Explore from './pages/Explore';
 import Favorites from './pages/Favorites';
 import Orders from './pages/Orders';
+import OrderDetails from './pages/OrderDetails';
 import Profile from './pages/Profile';
 import NotFound from './pages/NotFound';
 import PublicProfile from './pages/PublicProfile';
@@ -23,6 +23,7 @@ function App() {
             <Route path="explore" element={<Explore />} />
             <Route path="favorites" element={<Favorites />} />
             <Route path="orders" element={<Orders />} />
+            <Route path="orders/:id" element={<OrderDetails />} />
             <Route path="profile" element={<Profile />} />
             <Route path="users" element={<Users />} />
             <Route path="users/:id" element={<PublicProfile />} />

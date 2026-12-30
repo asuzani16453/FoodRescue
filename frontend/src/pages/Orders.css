@@ -1,0 +1,141 @@
+.order-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.order-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.order-card {
+  padding: 20px;
+  margin-top: 16px;
+  border: 1px solid #d9e2d9;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #222222;
+}
+
+.order-list .order-card {
+  margin-top: 0;
+}
+
+.order-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  color: #222222;
+}
+
+.order-card p {
+  margin: 6px 0;
+}
+
+.order-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: #eeeeee;
+  color: #444444;
+}
+
+.status-pending {
+  background: #fff3cd;
+  color: #6b4e00;
+}
+
+.status-confirmed {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.status-in_progress {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.status-completed {
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.status-rejected,
+.status-cancelled {
+  background: #fee2e2;
+  color: #7f1d1d;
+}
+
+.order-warning {
+  color: #b42318;
+  font-weight: 600;
+}
+
+.order-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.order-buttons button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.order-reason-form label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.order-reason-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  font: inherit;
+}
+
+.order-history li {
+  margin-bottom: 10px;
+}
+
+.order-list .secondary-button {
+  display: inline-block;
+  margin-top: 8px;
+}
+
+.page .order-toolbar .primary-button,
+.page .order-buttons .primary-button {
+  margin-top: 0;
+}
+
+.order-toolbar .primary-button,
+.order-toolbar .secondary-button,
+.order-buttons .primary-button,
+.order-buttons .secondary-button {
+  margin: 0;
+  padding: 12px 20px;
+  border: 1px solid #174c37;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.order-buttons {
+  align-items: center;
+}
+
+.page > .order-card-header {
+  margin-top: 32px;
+}
