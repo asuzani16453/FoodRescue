@@ -621,3 +621,88 @@
     padding: 8px 12px;
   }
 }
+
+/* Food details page */
+
+.food-details-button {
+  display: block;
+  margin-top: 16px;
+  padding: 10px 16px;
+  background-color: #194c38;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.food-details-button:hover {
+  background-color: #28694e;
+}
+
+.back-link {
+  display: inline-block;
+  color: #194c38;
+  margin-bottom: 20px;
+  text-decoration: none;
+}
+
+.food-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 24px;
+}
+
+.food-details-image,
+.food-details-info,
+.food-provider-card {
+  background-color: white;
+  border: 1px solid #dce5dc;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.food-details-image img {
+  width: 100%;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+.food-details-info p {
+  margin: 14px 0;
+  line-height: 1.6;
+}
+
+.food-details-info h2 {
+  margin-top: 20px;
+}
+
+.savings-text {
+  color: #194c38;
+  font-weight: 600;
+}
+
+.food-provider-card {
+  margin-top: 24px;
+}
+
+.food-provider-card .secondary-button {
+  display: inline-block;
+  margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+  .food-details-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.food-details-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.food-details-page h1 {
+  font-size: 32px;
+  margin-bottom: 24px;
+}

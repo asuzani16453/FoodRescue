@@ -1,4 +1,6 @@
 
+import { Link } from 'react-router-dom';
+
 function FoodCard({ food }) {
   const originalPrice = food.attributes?.originalPrice;
 
@@ -23,11 +25,16 @@ function FoodCard({ food }) {
         <p>{food.description}</p>
 
         <div className="food-prices">
-          <strong>{(food.price / 100).toFixed(2)} AZN</strong>
+          <strong>
+            {(food.price / 100).toFixed(2)} AZN
+          </strong>
 
           {discount > 0 && (
             <>
-              <del>{(originalPrice / 100).toFixed(2)} AZN</del>
+              <del>
+                {(originalPrice / 100).toFixed(2)} AZN
+              </del>
+
               <span className="food-discount">
                 -{discount}%
               </span>
@@ -36,30 +43,41 @@ function FoodCard({ food }) {
         </div>
 
         <p>
-          Pickup: {food.attributes?.pickupLocation || 'Not specified'}
+          Pickup: {food.attributes?.pickupLocation
+            || 'Not specified'}
         </p>
 
         <p>
-          Dietary tags: {food.attributes?.dietaryTags?.join(', ') || 'None listed'}
+          Dietary tags: {food.attributes?.dietaryTags?.join(', ')
+            || 'None listed'}
         </p>
 
         <p>
-          Allergens: {food.attributes?.allergens?.join(', ') || 'None listed'}
+          Allergens: {food.attributes?.allergens?.join(', ')
+            || 'None listed'}
         </p>
 
         <p>Available packages: {food.availableQuantity}</p>
 
-        <span className={`food-status ${food.requestable ? 'available' : 'unavailable'}`}>
+        <span className={`food-status ${
+          food.requestable ? 'available' : 'unavailable'
+        }`}>
           {food.expired
             ? 'Expired'
             : food.requestable
               ? 'Available'
               : 'Unavailable'}
         </span>
+
+        <Link
+          to={`/listings/${food.id}`}
+          className="food-details-button"
+        >
+          View details
+        </Link>
       </div>
     </article>
   );
 }
 
 export default FoodCard;
-
