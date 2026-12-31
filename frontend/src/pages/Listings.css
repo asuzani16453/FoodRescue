@@ -1,0 +1,42 @@
+.listing-tabs,
+.listing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.listing-tabs {
+  margin-bottom: 20px;
+}
+
+.listing-tabs .primary-button {
+  margin-top: 0;
+  padding: 12px 20px;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+}
+
+.listing-actions {
+  margin-top: 16px;
+}
+
+.listing-state {
+  display: inline-block;
+  margin: 8px 8px 0 0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #eeeeee;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.listing-state.active {
+  background: #e1f2e3;
+  color: #24663c;
+}
+
+.listing-state.expired {
+  background: #fce8e8;
+  color: #a33a3a;
+}

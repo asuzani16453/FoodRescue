@@ -14,11 +14,16 @@ const navLinks = [
 function Navbar() {
   const {
     users,
+    activeUser,
     activeUserId,
     setActiveUserId,
     loading,
     error
   } = useUser();
+
+  const links = activeUser?.roles.includes('provider')
+    ? [...navLinks, { path: '/my-listings', label: 'My Listings' }]
+    : navLinks;
 
   return (
     <header className="navbar">
@@ -27,7 +32,7 @@ function Navbar() {
       </NavLink>
 
       <nav className="nav-links" aria-label="Main navigation">
-        {navLinks.map(link => (
+        {links.map(link => (
           <NavLink
             key={link.path}
             to={link.path}
