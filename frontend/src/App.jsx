@@ -1,9 +1,11 @@
+
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { UserProvider } from './context/UserContext';
 
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import Explore from './pages/Explore';
+import FoodDetails from './pages/FoodDetails';
 import Favorites from './pages/Favorites';
 import Orders from './pages/Orders';
 import OrderDetails from './pages/OrderDetails';
@@ -21,6 +23,7 @@ function App() {
           <Route path="/" element={<Layout />}>
             <Route index element={<Home />} />
             <Route path="explore" element={<Explore />} />
+            <Route path="listings/:id" element={<FoodDetails />} />
             <Route path="favorites" element={<Favorites />} />
             <Route path="orders" element={<Orders />} />
             <Route path="orders/:id" element={<OrderDetails />} />
