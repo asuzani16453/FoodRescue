@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { useUser } from '../context/UserContext';
 import { useProviderListings } from '../hooks/useProviderListings';
 import ProviderListingCard from '../components/ProviderListingCard';
@@ -31,12 +32,13 @@ function MyListings() {
     );
   }
 
-  // The key resets tabs and page when the active user changes
   return <ListingList key={activeUser.id} userId={activeUser.id} />;
 }
 
 function ListingList({ userId }) {
-  const [status, setStatus] = useState('active');
+  const { state } = useLocation();
+  const [status, setStatus] = useState(state?.status ?? 'active');
+  const [message, setMessage] = useState(state?.message ?? '');
   const [page, setPage] = useState(1);
   const { listings, pagination, loading, error, reload } =
     useProviderListings(userId, status, page);
@@ -44,11 +46,20 @@ function ListingList({ userId }) {
   function changeStatus(newStatus) {
     setStatus(newStatus);
     setPage(1);
+    setMessage('');
   }
 
   return (
     <section className="page">
       <h1>My Listings</h1>
+
+      <Link to="/my-listings/new" className="secondary-button new-listing">
+        + New listing
+      </Link>
+
+      {message && (
+        <p className="success-message" role="status">{message}</p>
+      )}
 
       <div className="listing-tabs">
         {TABS.map(tab => (

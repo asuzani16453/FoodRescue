@@ -27,6 +27,14 @@ function ProviderListingCard({ listing }) {
           <Link to={`/listings/${listing.id}`} className="secondary-button">
             View
           </Link>
+          {listing.status !== 'archived' && (
+            <Link
+              to={`/my-listings/${listing.id}/edit`}
+              className="secondary-button"
+            >
+              Edit
+            </Link>
+          )}
         </div>
       </div>
     </article>

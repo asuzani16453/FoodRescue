@@ -40,3 +40,23 @@
   background: #fce8e8;
   color: #a33a3a;
 }
+
+.new-listing {
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.field-error {
+  color: #b42318;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.profile-form select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccd8ce;
+  border-radius: 8px;
+  background: white;
+  color: #20382b;
+}
