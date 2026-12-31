@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import { formatMoney } from '../utils/orderHelpers';
 
-function ProviderListingCard({ listing }) {
+function ProviderListingCard({ listing, busy, onStatusChange, onArchive }) {
+  const isActive = listing.status === 'active';
+
   return (
     <article className="food-card">
       <div className="food-card-content">
@@ -34,6 +36,26 @@ function ProviderListingCard({ listing }) {
             >
               Edit
             </Link>
+          )}
+          {listing.status !== 'archived' && (
+            <>
+              <button
+                type="button"
+                className="secondary-button"
+                disabled={busy}
+                onClick={() => onStatusChange(listing, isActive ? 'inactive' : 'active')}
+              >
+                {isActive ? 'Deactivate' : 'Activate'}
+              </button>
+              <button
+                type="button"
+                className="secondary-button danger"
+                disabled={busy}
+                onClick={() => onArchive(listing)}
+              >
+                Archive
+              </button>
+            </>
           )}
         </div>
       </div>

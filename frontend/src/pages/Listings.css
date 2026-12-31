@@ -60,3 +60,23 @@
   background: white;
   color: #20382b;
 }
+
+.listing-actions .secondary-button {
+  padding: 9px 14px;
+  font-size: 14px;
+}
+
+.listing-actions .danger {
+  border-color: #a33a3a;
+  color: #a33a3a;
+}
+
+.listing-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.page p.action-error {
+  color: #b42318;
+  margin-bottom: 16px;
+}
