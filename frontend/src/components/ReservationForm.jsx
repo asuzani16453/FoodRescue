@@ -7,7 +7,7 @@ import { formatDate, formatMoney } from '../utils/orderHelpers';
 import { calculateEstimate, validateQuantity } from '../utils/reservationHelpers';
 import './Reservation.css';
 
-function ReservationForm({ food, windows, userId }) {
+function ReservationForm({ food, windows, userId, onFailure }) {
   const [values, setValues] = useState({
     availabilityId: windows[0].id,
     quantity: '1',
@@ -15,7 +15,7 @@ function ReservationForm({ food, windows, userId }) {
   });
   const [reviewing, setReviewing] = useState(false);
   const { reservation, saving, error, createReservation, clearError } =
-    useCreateReservation(userId);
+    useCreateReservation(userId, onFailure);
 
   const selectedWindow =
     windows.find(window => window.id === values.availabilityId) ?? windows[0];

@@ -2,7 +2,6 @@ import { useParams, Link } from 'react-router-dom';
 import { useUser } from '../context/UserContext';
 import { useFoodDetails } from '../hooks/useFoodDetails';
 import FavoriteButton from '../components/FavoriteButton';
-import RatingDistribution from '../components/RatingDistribution';
 import ReservationForm from '../components/ReservationForm';
 import { getOpenWindows } from '../utils/reservationHelpers';
 
@@ -24,7 +23,8 @@ function FoodDetails() {
         windows,
         reviews,
         loading,
-        error
+        error,
+        refreshAvailability
     } = useFoodDetails(id, activeUserId);
 
     if (loading) {
@@ -254,6 +254,7 @@ function FoodDetails() {
                         food={food}
                         windows={availableWindows}
                         userId={activeUserId}
+                        onFailure={refreshAvailability}
                     />
                 ) : (
                     <div className="reservation-unavailable">
@@ -280,14 +281,16 @@ function FoodDetails() {
                             </span>
                         </div>
 
-                        <RatingDistribution reviews={reviews} />
                         {reviews.map(review => {
                             const author = users.find(
                                 user => user.id === review.authorId
                             );
 
                             return (
-                                <article key={review.id} className="food-review-card">
+                                <article
+                                    key={review.id}
+                                    className="food-review-card"
+                                >
                                     <div className="review-header">
                                         <strong>
                                             {author?.name || 'Customer'}
@@ -302,6 +305,7 @@ function FoodDetails() {
                                     <small>
                                         {formatDate(review.createdAt)}
                                     </small>
+
                                     <p>
                                         {review.comment || 'No comment provided.'}
                                     </p>
@@ -314,4 +318,5 @@ function FoodDetails() {
         </section>
     );
 }
+
 export default FoodDetails;

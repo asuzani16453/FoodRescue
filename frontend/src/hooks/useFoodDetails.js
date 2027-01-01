@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import { apiRequest } from '../utils/api';
 
@@ -89,7 +88,23 @@ export function useFoodDetails(id, userId) {
         return () => controller.abort();
     }, [id, userId]);
 
+    async function refreshAvailability() {
+        try {
+            const [listing, availability] = await Promise.all([
+                apiRequest(`/listings/${id}`, userId),
+                apiRequest(`/listings/${id}/availability`, userId)
+            ]);
+
+            setFood(current => current?.id === id ? listing.data : current);
+            setWindows(current =>
+                current[0]?.listingId === id ? availability.data : current
+            );
+        } catch {
+        }
+    }
+
     return {
+        refreshAvailability,
         food,
         provider,
         windows,
