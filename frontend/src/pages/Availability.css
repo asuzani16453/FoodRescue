@@ -17,3 +17,15 @@
 .window-overview dd {
   margin: 0;
 }
+
+.reservation-alerts {
+  max-width: 700px;
+  margin-bottom: 20px;
+}
+
+.page .reservation-alerts [role="alert"] {
+  padding: 14px;
+  border-radius: 8px;
+  background: #fff2e6;
+  color: #874b18;
+}

@@ -4,6 +4,7 @@ import { useUser } from '../context/UserContext';
 import { useAvailability } from '../hooks/useAvailability';
 import WindowOverview from '../components/WindowOverview';
 import PickupWindowForm from '../components/PickupWindowForm';
+import ReservationAlerts from '../components/ReservationAlerts';
 import { apiRequest } from '../utils/api';
 import './Availability.css';
 
@@ -84,10 +85,16 @@ function WindowManager({ id, userId }) {
       )}
 
       {pickupWindow ? (
-        <WindowOverview
-          pickupWindow={pickupWindow}
-          reservations={reservations}
-        />
+        <>
+          <WindowOverview
+            pickupWindow={pickupWindow}
+            reservations={reservations}
+          />
+          <ReservationAlerts
+            pickupWindow={pickupWindow}
+            reservations={reservations}
+          />
+        </>
       ) : (
         <p>No pickup window yet, so customers cannot reserve this package.</p>
       )}
