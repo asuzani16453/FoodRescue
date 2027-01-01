@@ -912,6 +912,7 @@
     padding: 32px 16px;
   }
 }
+
 .favorites-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -931,5 +932,116 @@
 
   .favorites-grid .food-card {
     max-width: none;
+  }
+}
+
+.pickup-planner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.pickup-planner>h1 {
+  font-size: 32px;
+  color: #194d38;
+  margin-bottom: 12px;
+}
+
+.pickup-planner>p {
+  color: #64756b;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.planner-empty {
+  background: #ffffff;
+  border: 1px solid #dce5df;
+  border-radius: 14px;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.planner-empty h2 {
+  color: #194d38;
+  margin-bottom: 12px;
+}
+
+.planner-empty p {
+  color: #64756b;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.planner-empty .secondary-button {
+  display: inline-block;
+}
+
+.planner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.planner-card {
+  background: #ffffff;
+  border: 1px solid #dce5df;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.planner-card h2 {
+  color: #194d38;
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.planner-status {
+  display: inline-block;
+  background: #e5f3e9;
+  color: #194d38;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.planner-window {
+  background: #f5f7f3;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.planner-window h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.planner-window p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.planner-card .secondary-button {
+  display: inline-block;
+}
+
+@media (max-width: 600px) {
+  .pickup-planner {
+    padding: 24px 16px;
+  }
+
+  .planner-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .planner-card {
+    padding: 18px;
+  }
+
+  .pickup-planner>h1 {
+    font-size: 26px;
   }
 }

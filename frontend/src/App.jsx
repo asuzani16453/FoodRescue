@@ -16,6 +16,7 @@ import PublicProfile from './pages/PublicProfile';
 import Users from './pages/Users';
 import MyListings from './pages/MyListings';
 import ListingEditor from './pages/ListingEditor';
+import PickupPlanner from './pages/PickupPlanner';
 import './App.css';
 
 function App() {
@@ -35,6 +36,7 @@ function App() {
               <Route path="dashboard" element={<Dashboard />} />
               <Route path="orders" element={<Orders />} />
               <Route path="orders/:id" element={<OrderDetails />} />
+              <Route path="pickup-planner" element={<PickupPlanner />} />
               <Route path="profile" element={<Profile />} />
               <Route path="users" element={<Users />} />
               <Route path="users/:id" element={<PublicProfile />} />
