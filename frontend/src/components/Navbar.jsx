@@ -1,4 +1,3 @@
-
 import { NavLink } from 'react-router-dom';
 import { useUser } from '../context/UserContext';
 
@@ -6,20 +5,14 @@ const navLinks = [
   { path: '/', label: 'Home' },
   { path: '/explore', label: 'Explore' },
   { path: '/favorites', label: 'Favorites' },
+  { path: '/dashboard', label: 'Dashboard' },
   { path: '/orders', label: 'My Orders' },
   { path: '/users', label: 'Browse Users' },
   { path: '/profile', label: 'Profile' },
 ];
 
 function Navbar() {
-  const {
-    users,
-    activeUser,
-    activeUserId,
-    setActiveUserId,
-    loading,
-    error
-  } = useUser();
+  const {users, activeUser, activeUserId, setActiveUserId, loading, error} = useUser();
 
   const links = activeUser?.roles.includes('provider')
     ? [...navLinks, { path: '/my-listings', label: 'My Listings' }]
@@ -49,18 +42,12 @@ function Navbar() {
       <div className="user-selector">
         <label htmlFor="active-user">Active user</label>
 
-        <select
-          id="active-user"
+        <select id="active-user"
           value={activeUserId}
           onChange={event => setActiveUserId(event.target.value)}
-          disabled={loading || !!error}
-        >
+          disabled={loading || !!error}>
           <option value="">
-            {loading
-              ? 'Loading users...'
-              : error
-                ? 'Users unavailable'
-                : 'Select a user'}
+            {loading ? 'Loading users...' : error ? 'Users unavailable' : 'Select a user'}
           </option>
 
           {users.map(user => (
@@ -73,5 +60,4 @@ function Navbar() {
     </header>
   );
 }
-
 export default Navbar;
