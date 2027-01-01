@@ -7,7 +7,6 @@ import Home from './pages/Home';
 import Explore from './pages/Explore';
 import FoodDetails from './pages/FoodDetails';
 import Favorites from './pages/Favorites';
-import Dashboard from './pages/Dashboard';
 import Orders from './pages/Orders';
 import OrderDetails from './pages/OrderDetails';
 import Profile from './pages/Profile';
@@ -16,7 +15,7 @@ import PublicProfile from './pages/PublicProfile';
 import Users from './pages/Users';
 import MyListings from './pages/MyListings';
 import ListingEditor from './pages/ListingEditor';
-import PickupPlanner from './pages/PickupPlanner';
+import PickupWindow from './pages/PickupWindow';
 import './App.css';
 
 function App() {
@@ -33,10 +32,9 @@ function App() {
               <Route path="my-listings" element={<MyListings />} />
               <Route path="my-listings/new" element={<ListingEditor />} />
               <Route path="my-listings/:id/edit" element={<ListingEditor />} />
-              <Route path="dashboard" element={<Dashboard />} />
+              <Route path="my-listings/:id/availability" element={<PickupWindow />} />
               <Route path="orders" element={<Orders />} />
               <Route path="orders/:id" element={<OrderDetails />} />
-              <Route path="pickup-planner" element={<PickupPlanner />} />
               <Route path="profile" element={<Profile />} />
               <Route path="users" element={<Users />} />
               <Route path="users/:id" element={<PublicProfile />} />
