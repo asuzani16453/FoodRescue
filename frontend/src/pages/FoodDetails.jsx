@@ -1,8 +1,9 @@
-
 import { useParams, Link } from 'react-router-dom';
 import { useUser } from '../context/UserContext';
 import { useFoodDetails } from '../hooks/useFoodDetails';
 import FavoriteButton from '../components/FavoriteButton';
+import ReservationForm from '../components/ReservationForm';
+import { getOpenWindows } from '../utils/reservationHelpers';
 
 function formatDate(value) {
     return new Date(value).toLocaleString('en-GB', {
@@ -56,11 +57,7 @@ function FoodDetails() {
         ) / reviews.length
         : null;
 
-    const availableWindows = windows.filter(
-        window => window.requestable
-            && !window.expired
-            && window.availableQuantity > 0
-    );
+    const availableWindows = getOpenWindows(windows);
 
     let reservationMessage = '';
 
@@ -250,12 +247,13 @@ function FoodDetails() {
                 <h2>Reservation</h2>
 
                 {canReserve ? (
-                    <div className="reservation-available">
-                        <strong>Available for reservation</strong>
-                        <p>
-                            This package has available pickup windows.
-                        </p>
-                    </div>
+                    // The key clears the form when the user or package changes
+                    <ReservationForm
+                        key={`${activeUserId}-${food.id}`}
+                        food={food}
+                        windows={availableWindows}
+                        userId={activeUserId}
+                    />
                 ) : (
                     <div className="reservation-unavailable">
                         {reservationMessage}

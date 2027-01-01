@@ -1,0 +1,19 @@
+.reservation-estimate,
+.reservation-summary dl {
+  background: #eaf5ed;
+  color: #194c38;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.profile-form .field-error {
+  color: #b42318;
+}
+
+.reservation-summary dt {
+  font-weight: 600;
+}
+
+.reservation-summary dd {
+  margin: 0 0 10px;
+}
