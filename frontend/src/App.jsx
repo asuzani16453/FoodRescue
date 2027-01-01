@@ -13,6 +13,8 @@ import Profile from './pages/Profile';
 import NotFound from './pages/NotFound';
 import PublicProfile from './pages/PublicProfile';
 import Users from './pages/Users';
+import MyListings from './pages/MyListings';
+import ListingEditor from './pages/ListingEditor';
 import './App.css';
 
 function App() {
@@ -25,6 +27,9 @@ function App() {
             <Route path="explore" element={<Explore />} />
             <Route path="listings/:id" element={<FoodDetails />} />
             <Route path="favorites" element={<Favorites />} />
+            <Route path="my-listings" element={<MyListings />} />
+            <Route path="my-listings/new" element={<ListingEditor />} />
+            <Route path="my-listings/:id/edit" element={<ListingEditor />} />
             <Route path="orders" element={<Orders />} />
             <Route path="orders/:id" element={<OrderDetails />} />
             <Route path="profile" element={<Profile />} />
