@@ -1,0 +1,54 @@
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.stat-card {
+  padding: 20px;
+  border: 1px solid #d9e2d9;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.stat-card .stat-value {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #174c37;
+}
+
+.stat-card .stat-label {
+  margin: 6px 0 0;
+}
+
+.page .stat-note {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+}
+
+.dashboard-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dashboard-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid #e5ebe5;
+}
+
+.dashboard-row:first-child {
+  border-top: none;
+}
+
+.dashboard-link {
+  font-weight: 600;
+  color: #174c37;
+}
