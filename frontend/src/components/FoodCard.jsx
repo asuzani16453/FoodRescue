@@ -1,83 +1,89 @@
 
 import { Link } from 'react-router-dom';
+import FavoriteButton from './FavoriteButton';
 
 function FoodCard({ food }) {
-  const originalPrice = food.attributes?.originalPrice;
+    const originalPrice = food.attributes?.originalPrice;
 
-  const discount = originalPrice > food.price
-    ? Math.round((1 - food.price / originalPrice) * 100)
-    : 0;
+    const discount = originalPrice > food.price
+        ? Math.round((1 - food.price / originalPrice) * 100)
+        : 0;
 
-  const image = food.images?.[0];
+    const image = food.images?.[0];
 
-  return (
-    <article className="food-card">
-      {image && (
-        <img
-          className="food-image"
-          src={`http://127.0.0.1:3001${image}`}
-          alt={food.title}
-        />
-      )}
+    return (
+        <article className="food-card">
+            {image && (
+                <img
+                    className="food-image"
+                    src={`http://127.0.0.1:3001${image}`}
+                    alt={food.title}
+                />
+            )}
 
-      <div className="food-card-content">
-        <h2>{food.title}</h2>
-        <p>{food.description}</p>
+            <div className="food-card-content">
+                <div className="food-card-heading">
+                    <h2>{food.title}</h2>
+                    <FavoriteButton listingId={food.id} />
+                </div>
 
-        <div className="food-prices">
-          <strong>
-            {(food.price / 100).toFixed(2)} AZN
-          </strong>
+                <p>{food.description}</p>
 
-          {discount > 0 && (
-            <>
-              <del>
-                {(originalPrice / 100).toFixed(2)} AZN
-              </del>
+                <div className="food-prices">
+                    <strong>
+                        {(food.price / 100).toFixed(2)} AZN
+                    </strong>
 
-              <span className="food-discount">
-                -{discount}%
-              </span>
-            </>
-          )}
-        </div>
+                    {discount > 0 && (
+                        <>
+                            <del>
+                                {(originalPrice / 100).toFixed(2)} AZN
+                            </del>
 
-        <p>
-          Pickup: {food.attributes?.pickupLocation
-            || 'Not specified'}
-        </p>
+                            <span className="food-discount">
+                                -{discount}%
+                            </span>
+                        </>
+                    )}
+                </div>
 
-        <p>
-          Dietary tags: {food.attributes?.dietaryTags?.join(', ')
-            || 'None listed'}
-        </p>
+                <p>
+                    Pickup: {food.attributes?.pickupLocation
+                        || 'Not specified'}
+                </p>
 
-        <p>
-          Allergens: {food.attributes?.allergens?.join(', ')
-            || 'None listed'}
-        </p>
+                <p>
+                    Dietary tags: {food.attributes?.dietaryTags?.join(', ')
+                        || 'None listed'}
+                </p>
 
-        <p>Available packages: {food.availableQuantity}</p>
+                <p>
+                    Allergens: {food.attributes?.allergens?.join(', ')
+                        || 'None listed'}
+                </p>
 
-        <span className={`food-status ${
-          food.requestable ? 'available' : 'unavailable'
-        }`}>
-          {food.expired
-            ? 'Expired'
-            : food.requestable
-              ? 'Available'
-              : 'Unavailable'}
-        </span>
+                <p>Available packages: {food.availableQuantity}</p>
 
-        <Link
-          to={`/listings/${food.id}`}
-          className="food-details-button"
-        >
-          View details
-        </Link>
-      </div>
-    </article>
-  );
+                <span className={`food-status ${food.requestable ? 'available' : 'unavailable'
+                    }`}>
+                    {food.status === 'archived'
+                        ? 'Archived'
+                        : food.expired
+                            ? 'Expired'
+                            : food.requestable
+                                ? 'Available'
+                                : 'Unavailable'}
+                </span>
+
+                <Link
+                    to={`/listings/${food.id}`}
+                    className="food-details-button"
+                >
+                    View details
+                </Link>
+            </div>
+        </article>
+    );
 }
 
 export default FoodCard;

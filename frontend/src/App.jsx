@@ -1,6 +1,7 @@
 
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { UserProvider } from './context/UserContext';
+import { FavoritesProvider } from './context/FavoritesContext';
 
 import Layout from './components/Layout';
 import Home from './pages/Home';
@@ -20,25 +21,27 @@ import './App.css';
 function App() {
   return (
     <UserProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Layout />}>
-            <Route index element={<Home />} />
-            <Route path="explore" element={<Explore />} />
-            <Route path="listings/:id" element={<FoodDetails />} />
-            <Route path="favorites" element={<Favorites />} />
-            <Route path="my-listings" element={<MyListings />} />
-            <Route path="my-listings/new" element={<ListingEditor />} />
-            <Route path="my-listings/:id/edit" element={<ListingEditor />} />
-            <Route path="orders" element={<Orders />} />
-            <Route path="orders/:id" element={<OrderDetails />} />
-            <Route path="profile" element={<Profile />} />
-            <Route path="users" element={<Users />} />
-            <Route path="users/:id" element={<PublicProfile />} />
-            <Route path="*" element={<NotFound />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+      <FavoritesProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Layout />}>
+              <Route index element={<Home />} />
+              <Route path="explore" element={<Explore />} />
+              <Route path="listings/:id" element={<FoodDetails />} />
+              <Route path="favorites" element={<Favorites />} />
+              <Route path="my-listings" element={<MyListings />} />
+              <Route path="my-listings/new" element={<ListingEditor />} />
+              <Route path="my-listings/:id/edit" element={<ListingEditor />} />
+              <Route path="orders" element={<Orders />} />
+              <Route path="orders/:id" element={<OrderDetails />} />
+              <Route path="profile" element={<Profile />} />
+              <Route path="users" element={<Users />} />
+              <Route path="users/:id" element={<PublicProfile />} />
+              <Route path="*" element={<NotFound />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </FavoritesProvider>
     </UserProvider>
   );
 }
