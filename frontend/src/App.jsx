@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { UserProvider } from './context/UserContext';
 import { FavoritesProvider } from './context/FavoritesContext';
@@ -8,6 +7,7 @@ import Home from './pages/Home';
 import Explore from './pages/Explore';
 import FoodDetails from './pages/FoodDetails';
 import Favorites from './pages/Favorites';
+import Dashboard from './pages/Dashboard';
 import Orders from './pages/Orders';
 import OrderDetails from './pages/OrderDetails';
 import Profile from './pages/Profile';
@@ -32,6 +32,7 @@ function App() {
               <Route path="my-listings" element={<MyListings />} />
               <Route path="my-listings/new" element={<ListingEditor />} />
               <Route path="my-listings/:id/edit" element={<ListingEditor />} />
+              <Route path="dashboard" element={<Dashboard />} />
               <Route path="orders" element={<Orders />} />
               <Route path="orders/:id" element={<OrderDetails />} />
               <Route path="profile" element={<Profile />} />
