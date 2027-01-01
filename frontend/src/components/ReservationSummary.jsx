@@ -1,7 +1,16 @@
 import { formatDate, formatMoney } from '../utils/orderHelpers';
 import { calculateEstimate } from '../utils/reservationHelpers';
 
-function ReservationSummary({ food, window, quantity, note, onBack }) {
+function ReservationSummary({
+  food,
+  window,
+  quantity,
+  note,
+  saving,
+  error,
+  onBack,
+  onConfirm
+}) {
   const estimate = calculateEstimate(food, quantity);
 
   return (
@@ -25,8 +34,23 @@ function ReservationSummary({ food, window, quantity, note, onBack }) {
         <dd>{note || 'No note'}</dd>
       </dl>
 
+      {error && <p role="alert">{error}</p>}
+
       <div className="form-actions">
-        <button type="button" className="secondary-button" onClick={onBack}>
+        <button
+          type="button"
+          className="secondary-button"
+          disabled={saving}
+          onClick={onConfirm}
+        >
+          {saving ? 'Sending...' : 'Confirm reservation'}
+        </button>
+        <button
+          type="button"
+          className="secondary-button"
+          disabled={saving}
+          onClick={onBack}
+        >
           Back
         </button>
       </div>

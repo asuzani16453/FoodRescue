@@ -1,17 +1,21 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import FormField from './FormField';
 import ReservationSummary from './ReservationSummary';
+import { useCreateReservation } from '../hooks/useCreateReservation';
 import { formatDate, formatMoney } from '../utils/orderHelpers';
 import { calculateEstimate, validateQuantity } from '../utils/reservationHelpers';
 import './Reservation.css';
 
-function ReservationForm({ food, windows }) {
+function ReservationForm({ food, windows, userId }) {
   const [values, setValues] = useState({
     availabilityId: windows[0].id,
     quantity: '1',
     note: ''
   });
   const [reviewing, setReviewing] = useState(false);
+  const { reservation, saving, error, createReservation, clearError } =
+    useCreateReservation(userId);
 
   const selectedWindow =
     windows.find(window => window.id === values.availabilityId) ?? windows[0];
@@ -33,6 +37,32 @@ function ReservationForm({ food, windows }) {
     }
   }
 
+  function goBack() {
+    clearError();
+    setReviewing(false);
+  }
+
+  function confirmReservation() {
+    createReservation({
+      listingId: food.id,
+      availabilityId: selectedWindow.id,
+      quantity: Number(values.quantity),
+      consumerNote: values.note.trim() || null
+    });
+  }
+
+  if (reservation) {
+    return (
+      <div className="success-message" role="status">
+        <p>
+          Reservation sent. It is pending until the business confirms it.
+          Total: {formatMoney(reservation.totalPrice)}.
+        </p>
+        <Link to={`/orders/${reservation.id}`}>View reservation</Link>
+      </div>
+    );
+  }
+
   if (reviewing) {
     return (
       <ReservationSummary
@@ -40,7 +70,10 @@ function ReservationForm({ food, windows }) {
         window={selectedWindow}
         quantity={Number(values.quantity)}
         note={values.note.trim()}
-        onBack={() => setReviewing(false)}
+        saving={saving}
+        error={error}
+        onBack={goBack}
+        onConfirm={confirmReservation}
       />
     );
   }

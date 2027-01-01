@@ -252,6 +252,7 @@ function FoodDetails() {
                         key={`${activeUserId}-${food.id}`}
                         food={food}
                         windows={availableWindows}
+                        userId={activeUserId}
                     />
                 ) : (
                     <div className="reservation-unavailable">
