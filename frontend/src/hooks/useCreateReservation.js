@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { apiRequest } from '../utils/api';
 import { getReservationErrorMessage } from '../utils/reservationHelpers';
 
-export function useCreateReservation(userId) {
+export function useCreateReservation(userId, onFailure) {
   const [reservation, setReservation] = useState(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -23,6 +23,7 @@ export function useCreateReservation(userId) {
       setReservation(result.data);
     } catch (err) {
       setError(getReservationErrorMessage(err));
+      onFailure();
     } finally {
       sending.current = false;
       setSaving(false);

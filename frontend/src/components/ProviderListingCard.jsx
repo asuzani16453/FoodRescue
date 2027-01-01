@@ -38,6 +38,14 @@ function ProviderListingCard({ listing, busy, onStatusChange, onArchive }) {
             </Link>
           )}
           {listing.status !== 'archived' && (
+            <Link
+              to={`/my-listings/${listing.id}/availability`}
+              className="secondary-button"
+            >
+              Pickup window
+            </Link>
+          )}
+          {listing.status !== 'archived' && (
             <>
               <button
                 type="button"
