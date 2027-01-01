@@ -9,3 +9,11 @@
 .profile-form .field-error {
   color: #b42318;
 }
+
+.reservation-summary dt {
+  font-weight: 600;
+}
+
+.reservation-summary dd {
+  margin: 0 0 10px;
+}

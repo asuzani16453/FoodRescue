@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import FormField from './FormField';
+import ReservationSummary from './ReservationSummary';
 import { formatDate, formatMoney } from '../utils/orderHelpers';
 import { calculateEstimate, validateQuantity } from '../utils/reservationHelpers';
 import './Reservation.css';
@@ -10,6 +11,7 @@ function ReservationForm({ food, windows }) {
     quantity: '1',
     note: ''
   });
+  const [reviewing, setReviewing] = useState(false);
 
   const selectedWindow =
     windows.find(window => window.id === values.availabilityId) ?? windows[0];
@@ -23,8 +25,28 @@ function ReservationForm({ food, windows }) {
     setValues(previous => ({ ...previous, [name]: value }));
   }
 
+  function handleReview(event) {
+    event.preventDefault();
+
+    if (!quantityError) {
+      setReviewing(true);
+    }
+  }
+
+  if (reviewing) {
+    return (
+      <ReservationSummary
+        food={food}
+        window={selectedWindow}
+        quantity={Number(values.quantity)}
+        note={values.note.trim()}
+        onBack={() => setReviewing(false)}
+      />
+    );
+  }
+
   return (
-    <form className="profile-form" noValidate onSubmit={event => event.preventDefault()}>
+    <form className="profile-form" noValidate onSubmit={handleReview}>
       <FormField label="Pickup window">
         <select
           name="availabilityId"
@@ -70,6 +92,16 @@ function ReservationForm({ food, windows }) {
           <p>You save: {formatMoney(estimate.savings)}</p>
         </div>
       )}
+
+      <div className="form-actions">
+        <button
+          type="submit"
+          className="secondary-button"
+          disabled={Boolean(quantityError)}
+        >
+          Review reservation
+        </button>
+      </div>
     </form>
   );
 }
