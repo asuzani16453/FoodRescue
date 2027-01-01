@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import { useUser } from '../context/UserContext';
+import { isBusiness, isCustomer } from '../utils/roles';
 
 const navLinks = [
   { path: '/', label: 'Home' },
@@ -23,10 +24,10 @@ function Navbar() {
 
   const links = [
     ...navLinks,
-    ...(activeUser?.roles.includes('provider')
+    ...(isBusiness(activeUser)
       ? [{ path: '/my-listings', label: 'My Listings' }]
       : []),
-    ...(activeUser?.roles.includes('consumer')
+    ...(isCustomer(activeUser)
       ? [{ path: '/pickup-planner', label: 'Pickup Planner' }]
       : [])
   ];
@@ -71,7 +72,11 @@ function Navbar() {
 
           {users.map(user => (
             <option key={user.id} value={user.id}>
-              {user.name}
+              {user.name} ({isBusiness(user)
+                ? 'Business'
+                : isCustomer(user)
+                  ? 'Customer'
+                  : 'Unknown role'})
             </option>
           ))}
         </select>

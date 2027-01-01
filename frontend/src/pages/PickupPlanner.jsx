@@ -1,3 +1,4 @@
+import { isCustomer } from '../utils/roles';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useUser } from '../context/UserContext';
@@ -309,8 +310,7 @@ function PickupPlanner() {
     if (!activeUser) {
         return <p>Please select a user.</p>;
     }
-
-    if (!activeUser.roles.includes('consumer')) {
+    if (!isCustomer(activeUser)) {
         return <p>The pickup planner is available for customers only.</p>;
     }
 
