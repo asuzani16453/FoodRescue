@@ -41,9 +41,14 @@ function CustomerPlanner({ userId }) {
             ['confirmed', 'in_progress'].includes(order.status)
     );
 
-    const conflicts = findConflicts(reservations, plans);
+    const openReservations = reservations.filter(
+        order =>
+            Date.now() < new Date(order.listingSnapshot.endAt).getTime()
+    );
 
-    const sequence = getCollectionSequence(reservations, plans);
+    const conflicts = findConflicts(openReservations, plans);
+
+    const sequence = getCollectionSequence(openReservations, plans);
 
     function updatePlan(orderId, field, value) {
         setPlans(previous => ({
@@ -198,7 +203,7 @@ function CustomerPlanner({ userId }) {
                                         </select>
                                     </div>
 
-                                    {outsideWindow && (
+                                    {outsideWindow && !expired && (
                                         <p className="planner-warning" role="alert">
                                             Your planned collection is outside the
                                             permitted pickup window.
