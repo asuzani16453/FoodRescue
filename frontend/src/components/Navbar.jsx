@@ -12,11 +12,24 @@ const navLinks = [
 ];
 
 function Navbar() {
-  const {users, activeUser, activeUserId, setActiveUserId, loading, error} = useUser();
+  const {
+    users,
+    activeUser,
+    activeUserId,
+    setActiveUserId,
+    loading,
+    error
+  } = useUser();
 
-  const links = activeUser?.roles.includes('provider')
-    ? [...navLinks, { path: '/my-listings', label: 'My Listings' }]
-    : navLinks;
+  const links = [
+    ...navLinks,
+    ...(activeUser?.roles.includes('provider')
+      ? [{ path: '/my-listings', label: 'My Listings' }]
+      : []),
+    ...(activeUser?.roles.includes('consumer')
+      ? [{ path: '/pickup-planner', label: 'Pickup Planner' }]
+      : [])
+  ];
 
   return (
     <header className="navbar">
@@ -42,12 +55,18 @@ function Navbar() {
       <div className="user-selector">
         <label htmlFor="active-user">Active user</label>
 
-        <select id="active-user"
+        <select
+          id="active-user"
           value={activeUserId}
           onChange={event => setActiveUserId(event.target.value)}
-          disabled={loading || !!error}>
+          disabled={loading || !!error}
+        >
           <option value="">
-            {loading ? 'Loading users...' : error ? 'Users unavailable' : 'Select a user'}
+            {loading
+              ? 'Loading users...'
+              : error
+                ? 'Users unavailable'
+                : 'Select a user'}
           </option>
 
           {users.map(user => (
@@ -60,4 +79,5 @@ function Navbar() {
     </header>
   );
 }
+
 export default Navbar;
