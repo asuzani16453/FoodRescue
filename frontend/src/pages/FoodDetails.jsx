@@ -1,3 +1,4 @@
+import { SERVER_URL } from '../utils/api';
 import { isCustomer } from '../utils/roles';
 import { useParams, Link } from 'react-router-dom';
 import { useUser } from '../context/UserContext';
@@ -99,7 +100,7 @@ function FoodDetails() {
                 <div className="food-details-image">
                     {food.images?.[0] && (
                         <img
-                            src={`http://127.0.0.1:3001${food.images[0]}`}
+                            src={`${SERVER_URL}${food.images[0]}`}
                             alt={food.title}
                         />
                     )}
