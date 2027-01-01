@@ -3,6 +3,7 @@ import {Link, useParams} from 'react-router-dom';
 import {useUser} from '../context/UserContext';
 import {apiRequest} from '../utils/api';
 import OrderActions from '../components/OrderActions';
+import OrderReview from '../components/OrderReview';
 import StatusBadge from '../components/StatusBadge';
 import {STATUS_LABELS, formatDate, formatMoney, getOrderActions, getOrderErrorMessage} from '../utils/orderHelpers';
 import './Orders.css';
@@ -184,6 +185,9 @@ function OrderInfo({ orderId, userId }) {
           onChangeStatus={changeStatus}
         />
       </article>
+
+      {order.status === 'completed' && (<OrderReview order={order} userId={userId} />
+    )}
 
       <article className="order-card">
         <h2>Status history</h2>
