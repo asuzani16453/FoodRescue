@@ -791,3 +791,145 @@
   margin-top: 12px;
   line-height: 1.6;
 }
+
+.food-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.food-card-heading h2 {
+  flex: 1;
+  min-width: 0;
+}
+
+.favorite-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: 1px solid #dce5dc;
+  border-radius: 50%;
+  background: white;
+  color: #194c38;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.favorite-button:hover:not(:disabled) {
+  background: #fce8e8;
+  color: #c0392b;
+}
+
+.favorite-button.saved {
+  color: #c0392b;
+  background: #fff0f0;
+  border-color: #e9b8b8;
+}
+
+.favorite-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.favorite-button:focus-visible {
+  outline: 2px solid #194c38;
+  outline-offset: 3px;
+}
+
+.food-details-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.food-details-heading h1 {
+  margin: 0;
+}
+
+.favorites-empty {
+  background: white;
+  border: 1px solid #dce5dc;
+  border-radius: 16px;
+  padding: 48px 24px;
+  text-align: center;
+  margin-top: 24px;
+}
+
+.favorites-empty-icon {
+  display: block;
+  font-size: 64px;
+  color: #194c38;
+  margin-bottom: 12px;
+}
+
+.favorites-empty h2 {
+  color: #194c38;
+  margin-bottom: 12px;
+}
+
+.favorites-empty p {
+  color: #66736b;
+  margin-bottom: 24px;
+}
+
+.favorites-empty .food-details-button {
+  display: inline-block;
+  width: auto;
+  padding: 12px 24px;
+}
+
+.favorite-unavailable-card {
+  background: white;
+  border: 1px solid #dce5dc;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.favorite-unavailable-card p {
+  margin: 16px 0;
+  color: #66736b;
+}
+
+.favorite-unavailable-card small {
+  display: block;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 600px) {
+  .food-details-heading {
+    gap: 10px;
+  }
+
+  .favorites-empty {
+    padding: 32px 16px;
+  }
+}
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.favorites-grid .food-card {
+  max-width: 380px;
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .favorites-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .favorites-grid .food-card {
+    max-width: none;
+  }
+}

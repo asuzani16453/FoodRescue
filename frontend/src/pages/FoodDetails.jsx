@@ -2,6 +2,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { useUser } from '../context/UserContext';
 import { useFoodDetails } from '../hooks/useFoodDetails';
+import FavoriteButton from '../components/FavoriteButton';
 
 function formatDate(value) {
     return new Date(value).toLocaleString('en-GB', {
@@ -91,7 +92,10 @@ function FoodDetails() {
                 ← Back to Explore
             </Link>
 
-            <h1>{food.title}</h1>
+            <div className="food-details-heading">
+                <h1>{food.title}</h1>
+                <FavoriteButton listingId={food.id} />
+            </div>
 
             <div className="food-details-grid">
                 <div className="food-details-image">
@@ -227,8 +231,8 @@ function FoodDetails() {
                                 </p>
 
                                 <span className={`food-status ${window.requestable
-                                        ? 'available'
-                                        : 'unavailable'
+                                    ? 'available'
+                                    : 'unavailable'
                                     }`}>
                                     {window.expired
                                         ? 'Expired'
