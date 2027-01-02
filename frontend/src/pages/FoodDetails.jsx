@@ -4,6 +4,7 @@ import { useParams, Link } from 'react-router-dom';
 import { useUser } from '../context/UserContext';
 import { useFoodDetails } from '../hooks/useFoodDetails';
 import FavoriteButton from '../components/FavoriteButton';
+import RatingDistribution from '../components/RatingDistribution';
 import ReservationForm from '../components/ReservationForm';
 import { getOpenWindows } from '../utils/reservationHelpers';
 
@@ -281,7 +282,7 @@ function FoodDetails() {
                                 {reviews.length === 1 ? 'review' : 'reviews'}
                             </span>
                         </div>
-
+                        <RatingDistribution reviews={reviews} />
                         {reviews.map(review => {
                             const author = users.find(
                                 user => user.id === review.authorId
