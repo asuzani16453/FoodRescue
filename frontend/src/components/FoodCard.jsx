@@ -1,6 +1,8 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import FavoriteButton from './FavoriteButton';
-import { SERVER_URL } from '../utils/api';
+import { apiRequest, SERVER_URL } from '../utils/api';
+import { getWindowState } from '../utils/availabilityHelpers';
 
 function FoodCard({ food }) {
     const originalPrice = food.attributes?.originalPrice;
@@ -10,6 +12,40 @@ function FoodCard({ food }) {
         : 0;
 
     const image = food.images?.[0];
+
+    const isEmpty = food.status === 'active'
+        && !food.expired
+        && food.availableQuantity === 0;
+
+    const [soldOutId, setSoldOutId] = useState(null);
+
+    useEffect(() => {
+        setSoldOutId(null);
+
+        if (!isEmpty) return;
+
+        const controller = new AbortController();
+
+        apiRequest(`/listings/${food.id}/availability`, null, {
+            signal: controller.signal
+        })
+            .then(result => {
+                if (!controller.signal.aborted) {
+                    const soldOut = result.data.some(
+                        window => getWindowState(window) === 'Sold out'
+                    );
+
+                    setSoldOutId(soldOut ? food.id : null);
+                }
+            })
+            .catch(() => {
+                if (!controller.signal.aborted) {
+                    setSoldOutId(null);
+                }
+            });
+
+        return () => controller.abort();
+    }, [food.id, isEmpty]);
 
     return (
         <article className="food-card">
@@ -69,9 +105,11 @@ function FoodCard({ food }) {
                         ? 'Archived'
                         : food.expired
                             ? 'Expired'
-                            : food.requestable
-                                ? 'Available'
-                                : 'Unavailable'}
+                            : isEmpty && soldOutId === food.id
+                                ? 'Sold out'
+                                : food.requestable
+                                    ? 'Available'
+                                    : 'Unavailable'}
                 </span>
 
                 <Link

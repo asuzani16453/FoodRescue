@@ -1,4 +1,4 @@
-
+import { isBusiness, isCustomer } from '../utils/roles';
 import { useState, useEffect } from 'react';
 import { useUser } from '../context/UserContext';
 import { apiRequest } from '../utils/api';
@@ -133,7 +133,7 @@ function PersonalProfile({ userId }) {
             <p>ID: {profile.id}</p>
             <p>Email: {profile.email}</p>
             <p>Location: {profile.location || 'Not provided'}</p>
-            <p>Roles: {profile.roles.join(', ')}</p>
+            <p>Role: {isBusiness(profile) ? 'Business' : isCustomer(profile) ? 'Customer' : 'Unknown'}</p>
             <p>Bio: {profile.bio || 'No bio added yet'}</p>
           </article>
 
