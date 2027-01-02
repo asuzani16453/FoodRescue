@@ -69,9 +69,12 @@ function FoodCard({ food }) {
                         ? 'Archived'
                         : food.expired
                             ? 'Expired'
-                            : food.requestable
-                                ? 'Available'
-                                : 'Unavailable'}
+                            : food.status === 'active' && food.availableQuantity === 0
+                                ? 'Sold out'
+                                : food.requestable
+                                    ? 'Available'
+                                    : 'Unavailable'}
+
                 </span>
 
                 <Link

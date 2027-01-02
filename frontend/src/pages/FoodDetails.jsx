@@ -1,3 +1,4 @@
+import { getWindowState } from '../utils/availabilityHelpers';
 import { SERVER_URL } from '../utils/api';
 import { isCustomer } from '../utils/roles';
 import { useParams, Link } from 'react-router-dom';
@@ -115,9 +116,11 @@ function FoodDetails() {
                             ? 'Archived'
                             : food.expired
                                 ? 'Expired'
-                                : food.requestable
-                                    ? 'Available'
-                                    : 'Unavailable'}
+                                : food.status === 'active' && food.availableQuantity === 0
+                                    ? 'Sold out'
+                                    : food.requestable
+                                        ? 'Available'
+                                        : 'Unavailable'}
                     </span>
 
                     <h2>About this package</h2>
@@ -235,11 +238,13 @@ function FoodDetails() {
                                     ? 'available'
                                     : 'unavailable'
                                     }`}>
-                                    {window.expired
-                                        ? 'Expired'
-                                        : window.requestable
-                                            ? 'Available'
-                                            : 'Unavailable'}
+                                    {getWindowState(window) === 'Sold out'
+                                        ? 'Sold out'
+                                        : window.expired
+                                            ? 'Expired'
+                                            : window.requestable
+                                                ? 'Available'
+                                                : 'Unavailable'}
                                 </span>
                             </article>
                         ))}

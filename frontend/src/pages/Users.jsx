@@ -1,4 +1,4 @@
-
+import { isBusiness, isCustomer } from '../utils/roles';
 import { Link } from 'react-router-dom';
 import { useUser } from '../context/UserContext';
 
@@ -35,7 +35,7 @@ function Users() {
             <article className="user-card" key={user.id}>
               <h3>{user.name}</h3>
               <p>Location: {user.location || 'Not provided'}</p>
-              <p>Roles: {user.roles.join(', ')}</p>
+             <p>Role: {isBusiness(user) ? 'Business' : isCustomer(user) ? 'Customer' : 'Unknown'}</p>
 
               <Link
                 to={`/users/${user.id}`}
