@@ -1,6 +1,6 @@
-
 import { Link } from 'react-router-dom';
 import FavoriteButton from './FavoriteButton';
+import { SERVER_URL } from '../utils/api';
 
 function FoodCard({ food }) {
     const originalPrice = food.attributes?.originalPrice;
@@ -16,7 +16,7 @@ function FoodCard({ food }) {
             {image && (
                 <img
                     className="food-image"
-                    src={`http://127.0.0.1:3001${image}`}
+                    src={`${SERVER_URL}${image}`}
                     alt={food.title}
                 />
             )}
@@ -64,8 +64,7 @@ function FoodCard({ food }) {
 
                 <p>Available packages: {food.availableQuantity}</p>
 
-                <span className={`food-status ${food.requestable ? 'available' : 'unavailable'
-                    }`}>
+                <span className={`food-status ${food.requestable ? 'available' : 'unavailable'}`}>
                     {food.status === 'archived'
                         ? 'Archived'
                         : food.expired

@@ -1,3 +1,5 @@
+import { SERVER_URL } from '../utils/api';
+import { isCustomer } from '../utils/roles';
 import { useParams, Link } from 'react-router-dom';
 import { useUser } from '../context/UserContext';
 import { useFoodDetails } from '../hooks/useFoodDetails';
@@ -72,8 +74,8 @@ function FoodDetails() {
         reservationMessage = 'Please select a user first.';
     } else if (activeUserId === food.providerId) {
         reservationMessage = 'You cannot reserve your own package.';
-    } else if (!activeUser.roles?.includes('consumer')) {
-        reservationMessage = 'A consumer account is required.';
+    } else if (!isCustomer(activeUser)) {
+        reservationMessage = 'Only customer accounts can reserve food packages.';
     } else if (
         !food.requestable ||
         food.availableQuantity <= 0 ||
@@ -99,7 +101,7 @@ function FoodDetails() {
                 <div className="food-details-image">
                     {food.images?.[0] && (
                         <img
-                            src={`http://127.0.0.1:3001${food.images[0]}`}
+                            src={`${SERVER_URL}${food.images[0]}`}
                             alt={food.title}
                         />
                     )}
@@ -248,7 +250,6 @@ function FoodDetails() {
                 <h2>Reservation</h2>
 
                 {canReserve ? (
-                    // The key clears the form when the user or package changes
                     <ReservationForm
                         key={`${activeUserId}-${food.id}`}
                         food={food}

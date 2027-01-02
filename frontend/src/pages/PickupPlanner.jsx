@@ -1,3 +1,4 @@
+import { isCustomer } from '../utils/roles';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useUser } from '../context/UserContext';
@@ -40,9 +41,14 @@ function CustomerPlanner({ userId }) {
             ['confirmed', 'in_progress'].includes(order.status)
     );
 
-    const conflicts = findConflicts(reservations, plans);
+    const openReservations = reservations.filter(
+        order =>
+            Date.now() < new Date(order.listingSnapshot.endAt).getTime()
+    );
 
-    const sequence = getCollectionSequence(reservations, plans);
+    const conflicts = findConflicts(openReservations, plans);
+
+    const sequence = getCollectionSequence(openReservations, plans);
 
     function updatePlan(orderId, field, value) {
         setPlans(previous => ({
@@ -197,7 +203,7 @@ function CustomerPlanner({ userId }) {
                                         </select>
                                     </div>
 
-                                    {outsideWindow && (
+                                    {outsideWindow && !expired && (
                                         <p className="planner-warning" role="alert">
                                             Your planned collection is outside the
                                             permitted pickup window.
@@ -309,8 +315,7 @@ function PickupPlanner() {
     if (!activeUser) {
         return <p>Please select a user.</p>;
     }
-
-    if (!activeUser.roles.includes('consumer')) {
+    if (!isCustomer(activeUser)) {
         return <p>The pickup planner is available for customers only.</p>;
     }
 
