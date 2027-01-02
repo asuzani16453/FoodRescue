@@ -116,7 +116,7 @@ function FoodDetails() {
                             ? 'Archived'
                             : food.expired
                                 ? 'Expired'
-                                : food.status === 'active' && food.availableQuantity === 0
+                                : food.status === 'active' && food.availableQuantity === 0 && windows.some(window => getWindowState(window) === 'Sold out')
                                     ? 'Sold out'
                                     : food.requestable
                                         ? 'Available'
