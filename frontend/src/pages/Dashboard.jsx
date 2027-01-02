@@ -29,7 +29,7 @@ function Dashboard() {
 }
 function DashboardContent({user}) {
   const isProvider = user.roles.includes('provider');
-  const isConsumer = user.roles.includes('consumer');
+  const isConsumer = !isProvider;
 
   const [role, setRole] = useState(isProvider ? 'provider' : 'consumer');
   const [historyStatus, setHistoryStatus] = useState('');
